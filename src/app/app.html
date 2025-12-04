@@ -1,0 +1,69 @@
+<div class="page-bg">
+  <main class="shell">
+
+
+    <header
+      class="hero-header"
+      routerLink="/"
+      aria-label="Volver a la página de inicio"
+    >
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <p class="hero-badge">Actividad 2 · DAR</p>
+        <h1>Angular Tutorial – Desarrollo de Aplicaciones en Red</h1>
+        <p class="subtitle">
+          Guía paso a paso para aprender Angular desde cero.
+        </p>
+      </div>
+    </header>
+
+
+    <nav
+      class="tabs"
+      aria-label="Secciones del tutorial"
+      *ngIf="!isHome"
+    >
+      <a routerLink="/preparacion-entorno" routerLinkActive="tab-active" class="tab">
+        Preparación del entorno
+      </a>
+
+      <a routerLink="/instalacion" routerLinkActive="tab-active" class="tab">
+        Instalación y creación del proyecto
+      </a>
+
+      <a routerLink="/estructura" routerLinkActive="tab-active" class="tab">
+        Estructura del proyecto
+      </a>
+
+      <a routerLink="/componentes" routerLinkActive="tab-active" class="tab">
+        Componentes y templates
+      </a>
+
+      <a routerLink="/ejemplo-app" routerLinkActive="tab-active" class="tab">
+        Aplicación de ejemplo
+      </a>
+
+      <a routerLink="/despliegue" routerLinkActive="tab-active" class="tab">
+        Despliegue en GitHub Pages
+      </a>
+
+    </nav>
+
+    <!-- Contenido de cada página -->
+    <section class="shell-content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+
+  <!-- Botón scroll-to-top -->
+  <button
+    class="scroll-top"
+    type="button"
+    aria-label="Volver arriba"
+    [class.show]="showScrollTop"
+    (click)="scrollToTop()"
+  >
+    ↑
+  </button>
+</div>

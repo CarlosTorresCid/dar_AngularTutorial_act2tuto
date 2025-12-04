@@ -1,0 +1,202 @@
+/* === Fuente y tokens globales (inspirado en Actividad 1) === */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap');
+
+:root {
+  --bg: #050816;
+  --paper: #ffffff;
+  --ink: #111827;
+  --ink-muted: #6b7280;
+  --primary: #ff944d;
+  --primary-soft: #e0e7ff;
+  --primary-strong: #ff944d;
+  --radius-lg: 24px;
+  --radius-md: 999px;
+  --shadow-lg: 0 20px 60px rgba(15, 23, 42, 0.5);
+  --shadow-sm: 0 8px 30px rgba(15, 23, 42, 0.18);
+  --maxw: 1280px;
+}
+
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Manrope', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background: linear-gradient(to bottom, #ffffff, #f5f5f5);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Links globales */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary-strong);
+}
+
+/* Scrollbar un poco más elegante (opcional) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 999px;
+}
+
+/* === Navegación entre páginas (botones Anterior / Siguiente) – GLOBAL === */
+
+.post-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin: 40px 0 20px;
+}
+
+/* Para las páginas que solo tienen botón Siguiente (Inicio) */
+.post-pager--only-next {
+  justify-content: flex-end;
+}
+
+/* Botones base */
+.pager-btn {
+  background-color: #ff944d;
+  color: #2a2a2a;
+  border: 1px solid #2a2a2a;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.pager-btn:hover {
+  background-color: #2b2b2b;
+  border-color: #3a3a3a;
+}
+
+/* Si usas clases prev/next para añadir flechas automáticas */
+.pager-btn.prev::before {
+  content: "←";
+  font-size: 16px;
+}
+
+.pager-btn.next::after {
+  content: "→";
+  font-size: 16px;
+}
+
+/* Estado desactivado opcional */
+.pager-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Responsive tablet */
+@media (max-width: 768px) {
+  .post-pager {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .pager-btn {
+    font-size: 14px;
+    padding: 8px 18px;
+  }
+}
+
+/* Responsive móvil pequeño */
+@media (max-width: 480px) {
+  .post-pager {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .pager-btn {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* ==== Títulos globales dentro del contenido ==== */
+.shell-content h1,
+.shell-content h2,
+.shell-content h3,
+.shell-content h4,
+.shell-content h5,
+.shell-content h6 {
+  color: #ff944d !important;
+}
+
+
+
+/* ==== Tipografía y espaciado global del contenido ==== */
+
+/* Contenedor principal donde Angular pinta las secciones */
+.shell-content {
+  padding-top: 8px;
+}
+
+/* Títulos dentro del contenido */
+.shell-content h1,
+.shell-content h2,
+.shell-content h3,
+.shell-content h4,
+.shell-content h5,
+.shell-content h6 {
+  color: #ff944d;        /* naranja estándar */
+  margin-top: 32px;
+  margin-bottom: 14px;
+}
+
+/* El primer título de cada página, menos separación arriba */
+.shell-content > h1:first-child,
+.shell-content > h2:first-child {
+  margin-top: 0;
+}
+
+/* Párrafos */
+.shell-content p {
+  margin-bottom: 14px;
+  line-height: 1.7;
+}
+
+/* Listas */
+.shell-content ul,
+.shell-content ol {
+  margin: 12px 0 20px 0;
+  padding-left: 26px;
+  line-height: 1.7;
+}
+
+/* Bloques de sección (para las que usan <section>) */
+.shell-content section {
+  margin-bottom: 40px;
+}
+
+pre code {
+  background: rgba(78, 77, 76, 0.841); /* fondo blanco semi-transparente */
+  padding: 4px 8px;
+  border-radius: 6px;
+}

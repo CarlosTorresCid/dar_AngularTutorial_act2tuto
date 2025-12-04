@@ -1,0 +1,144 @@
+<div class="step-layout">
+  <!-- Índice lateral -->
+  <aside class="step-index">
+    <h3 class="step-index-title">
+    <a routerLink="/" class="home-link">Inicio</a>
+  </h3>
+    <ul>
+      <li [class.active]="activeSection === 'intro'">
+        <a (click)="scrollTo('intro')">Introducción</a>
+      </li>
+
+      <li [class.active]="activeSection === 'vista'">
+        <a (click)="scrollTo('vista')">Vista general</a>
+      </li>
+
+      <li [class.active]="activeSection === 'archivos'">
+        <a (click)="scrollTo('archivos')">Archivos y carpetas clave</a>
+      </li>
+
+      <li [class.active]="activeSection === 'componentes'">
+        <a (click)="scrollTo('componentes')">Organización por componentes</a>
+      </li>
+
+      <li [class.active]="activeSection === 'rutas'">
+        <a (click)="scrollTo('rutas')">Sistema de rutas</a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Contenido principal -->
+  <article class="step-content">
+
+    <section id="intro" class="observe-section">
+      <h2>Paso 3: Estructura del proyecto</h2>
+
+      <p>
+        Al crear el proyecto con Angular CLI se genera una estructura organizada
+        de carpetas y archivos. Entender esta estructura ayuda a saber dónde
+        colocar cada pieza de código y facilita el mantenimiento.
+      </p>
+    </section>
+
+    <section id="vista" class="observe-section">
+      <h3>1. Vista general</h3>
+
+      <pre>dar-angular-tutorial/
+   src/
+      app/
+           app.ts
+           app.html
+           app.css
+           app.routes.ts
+           ...
+       assets/
+       index.html
+       styles.css
+   angular.json
+   package.json
+   tsconfig.json
+   README.md
+</pre>
+    </section>
+
+    <section id="archivos" class="observe-section">
+      <h3>2. Archivos y carpetas clave</h3>
+
+      <h4><code>src/app/</code></h4>
+      <p>
+        Contiene los componentes principales, el sistema de rutas y la lógica de
+        la aplicación. Es la carpeta donde trabajaremos la mayor parte del tiempo.
+      </p>
+
+      <h4><code>src/index.html</code></h4>
+      <p>
+        Página HTML principal. Solo incluye el elemento raíz
+        <code>&lt;app-root&gt;</code>, donde Angular inserta la aplicación compilada.
+      </p>
+
+      <h4><code>src/styles.css</code></h4>
+      <p>
+        Hoja de estilos global compartida por todos los componentes.
+      </p>
+
+      <h4><code>app.routes.ts</code></h4>
+      <p>
+        Define las rutas de la aplicación: qué componente se muestra para cada URL.
+        Es la base de la navegación de tipo Single Page Application.
+      </p>
+
+      <h4><code>angular.json</code></h4>
+      <p>
+        Archivo de configuración del proyecto: opciones de compilación, estilos
+        globales, assets, etc.
+      </p>
+
+      <h4><code>package.json</code></h4>
+      <p>
+        Lista de dependencias del proyecto y scripts que se pueden ejecutar con
+        <code>npm</code> (por ejemplo, <code>npm start</code> o
+        <code>npm run build</code>).
+      </p>
+    </section>
+
+    <section id="componentes" class="observe-section">
+      <h3>3. Organización por componentes</h3>
+
+      <p>
+        Angular promueve una organización basada en componentes. Cada componente
+        agrupa su propia lógica, plantilla y estilos:
+      </p>
+
+      <pre>nombre-componente/
+   nombre-componente.component.ts
+   nombre-componente.component.html
+   nombre-componente.component.css
+</pre>
+
+      <p>
+        Esta separación hace que el código sea más modular y facilita reutilizar
+        partes de la interfaz en distintas secciones.
+      </p>
+    </section>
+
+    <section id="rutas" class="observe-section">
+      <h3>4. Sistema de rutas</h3>
+
+      <p>
+        Las rutas permiten cambiar de página sin recargar el navegador. Angular
+        sustituye dinámicamente el contenido que se muestra dentro de
+        <code>&lt;router-outlet&gt;</code> según la URL.
+      </p>
+    </section>
+
+    <nav class="post-pager" aria-label="Navegación entre páginas del tutorial">
+      <a routerLink="/instalacion" class="pager-btn">
+        ← Anterior
+      </a>
+      <a routerLink="/componentes" class="pager-btn">
+        Siguiente →
+      </a>
+    </nav>
+
+  </article>
+</div>

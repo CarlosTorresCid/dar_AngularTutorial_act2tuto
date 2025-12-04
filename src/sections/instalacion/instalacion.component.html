@@ -1,0 +1,134 @@
+<div class="step-layout">
+  <!-- Índice lateral -->
+<aside class="step-index">
+
+
+  <h3 class="step-index-title">
+    <a routerLink="/" class="home-link">Inicio</a>
+  </h3>
+
+  <ul>
+    <li [class.active]="activeSection === 'intro'">
+      <a (click)="scrollTo('intro')">Introducción</a>
+    </li>
+
+    <li [class.active]="activeSection === 'crear'">
+      <a (click)="scrollTo('crear')">Crear proyecto</a>
+    </li>
+
+    <li [class.active]="activeSection === 'deps'">
+      <a (click)="scrollTo('deps')">Instalar dependencias</a>
+    </li>
+
+    <li [class.active]="activeSection === 'servidor'">
+      <a (click)="scrollTo('servidor')">Servidor de desarrollo</a>
+    </li>
+
+    <li [class.active]="activeSection === 'comandos'">
+      <a (click)="scrollTo('comandos')">Comandos básicos</a>
+    </li>
+  </ul>
+
+</aside>
+
+
+  <!-- Contenido principal -->
+  <article class="step-content">
+
+    <section id="intro" class="observe-section">
+      <h2>Paso 2: Instalación y creación del proyecto</h2>
+
+      <p>
+        Con el entorno ya preparado, el siguiente paso es crear el proyecto Angular
+        que servirá como base para el resto del tutorial. Utilizaremos la Angular CLI
+        para generar la estructura inicial y arrancar el servidor de desarrollo.
+      </p>
+    </section>
+
+    <section id="crear" class="observe-section">
+      <h3>1. Crear el proyecto con Angular CLI</h3>
+
+      <p>Desde la carpeta donde quieras guardar el trabajo, ejecuta:</p>
+
+      <pre><code>ng new dar-angular-tutorial --routing --style=css</code></pre>
+
+      <p>
+        Este comando crea una carpeta llamada <code>dar-angular-tutorial</code> con
+        todo lo necesario para empezar:
+      </p>
+
+      <ul>
+        <li>Un componente raíz (<code>AppComponent</code>).</li>
+        <li>Un sistema de rutas inicial (<code>app.routes.ts</code>).</li>
+        <li>Archivos de configuración del framework y del compilador.</li>
+        <li>Soporte para estilos en <strong>CSS</strong>.</li>
+      </ul>
+
+      <p>Cuando el asistente termine, entra en la carpeta del proyecto:</p>
+
+      <pre><code>cd dar-angular-tutorial</code></pre>
+    </section>
+
+    <section id="deps" class="observe-section">
+      <h3>2. Instalar dependencias del proyecto</h3>
+
+      <p>
+        Al crear el proyecto, la CLI genera un fichero <code>package.json</code> con
+        todas las dependencias necesarias. Si por algún motivo no se instalaron
+        automáticamente, puedes hacerlo con:
+      </p>
+
+      <pre><code>npm install</code></pre>
+
+      <p>
+        Este comando descarga los paquetes y deja lista la carpeta
+        <code>node_modules</code> para trabajar.
+      </p>
+    </section>
+
+    <section id="servidor" class="observe-section">
+      <h3>3. Iniciar el servidor de desarrollo</h3>
+
+      <p>Para ver la aplicación en el navegador, ejecuta:</p>
+
+      <pre><code>ng serve</code></pre>
+
+      <p>
+        Tras la compilación inicial, Angular abrirá la aplicación en:
+        <strong>http://localhost:4200/</strong>.
+      </p>
+
+      <p>
+        Cada vez que guardes un archivo, la página se recargará automáticamente
+        mostrando los cambios.
+      </p>
+    </section>
+
+    <section id="comandos" class="observe-section">
+      <h3>4. Comandos básicos que usaremos</h3>
+
+      <ul>
+        <li><code>ng serve</code>: inicia el servidor de desarrollo.</li>
+        <li><code>Ctrl + C</code>: detiene el servidor en la terminal.</li>
+        <li><code>ng generate component nombre</code>: crea un nuevo componente.</li>
+        <li><code>ng build</code>: genera la versión de producción de la aplicación.</li>
+      </ul>
+
+      <p>
+        A partir de aquí trabajaremos siempre dentro de la carpeta
+        <code>dar-angular-tutorial</code>, añadiendo componentes y rutas sobre este
+        proyecto base.
+      </p>
+    </section>
+
+    <nav class="post-pager" aria-label="Navegación entre páginas del tutorial">
+      <a routerLink="/preparacion-entorno" class="pager-btn">
+        ← Anterior
+      </a>
+      <a routerLink="/estructura" class="pager-btn">
+        Siguiente →
+      </a>
+    </nav>
+
+  </article>
+</div>

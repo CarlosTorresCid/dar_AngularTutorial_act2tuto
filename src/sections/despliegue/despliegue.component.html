@@ -1,0 +1,145 @@
+<div class="step-layout">
+  <!-- Índice lateral -->
+  <aside class="step-index">
+    <h3 class="step-index-title">
+    <a routerLink="/" class="home-link">Inicio</a>
+  </h3>
+    <ul>
+      <li [class.active]="activeSection === 'intro'">
+        <a (click)="scrollTo('intro')">Introducción</a>
+      </li>
+
+      <li [class.active]="activeSection === 'requisitos'">
+        <a (click)="scrollTo('requisitos')">Requisitos previos</a>
+      </li>
+
+      <li [class.active]="activeSection === 'instalar'">
+        <a (click)="scrollTo('instalar')">Instalar soporte GitHub Pages</a>
+      </li>
+
+      <li [class.active]="activeSection === 'build'">
+        <a (click)="scrollTo('build')">Versión de producción</a>
+      </li>
+
+      <li [class.active]="activeSection === 'publicar'">
+        <a (click)="scrollTo('publicar')">Publicar en GitHub Pages</a>
+      </li>
+
+      <li [class.active]="activeSection === 'configurar'">
+        <a (click)="scrollTo('configurar')">Configurar GitHub Pages</a>
+      </li>
+
+      <li [class.active]="activeSection === 'acceder'">
+        <a (click)="scrollTo('acceder')">Acceder a la aplicación</a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Contenido principal -->
+  <article class="step-content">
+
+    <section id="intro" class="observe-section">
+      <h2>Paso 6: Despliegue en GitHub Pages</h2>
+
+      <p>
+        Una vez desarrollada la aplicación, el último paso es publicarla en internet.
+        GitHub Pages ofrece alojamiento gratuito para proyectos estáticos y encaja
+        muy bien con aplicaciones Angular compiladas.
+      </p>
+    </section>
+
+    <section id="requisitos" class="observe-section">
+      <h3>1. Requisitos previos</h3>
+
+      <ul>
+        <li>Cuenta activa en <strong>GitHub</strong>.</li>
+        <li>Repositorio creado para el proyecto Angular.</li>
+        <li>Aplicación funcionando correctamente en local.</li>
+      </ul>
+    </section>
+
+    <section id="instalar" class="observe-section">
+      <h3>2. Instalar el soporte para GitHub Pages</h3>
+
+      <p>
+        Desde la carpeta del proyecto ejecuta:
+      </p>
+
+      <pre><code>ng add angular-cli-ghpages</code></pre>
+
+      <p>
+        Este paquete añade comandos para compilar y publicar la app directamente
+        en una rama especial del repositorio.
+      </p>
+    </section>
+
+    <section id="build" class="observe-section">
+      <h3>3. Generar la versión de producción</h3>
+
+      <p>
+        Antes de desplegar, es necesario compilar la aplicación optimizada:
+      </p>
+
+      <pre><code>ng build --output-path=dist --base-href=./</code></pre>
+
+      <p>
+        El resultado se guarda en la carpeta <code>dist</code>, lista para ser servida
+        como sitio estático. El parámetro <code>--base-href=./</code> ayuda a que las
+        rutas funcionen correctamente en GitHub Pages.
+      </p>
+    </section>
+
+    <section id="publicar" class="observe-section">
+      <h3>4. Publicar en GitHub Pages</h3>
+
+      <p>
+        Para subir el contenido compilado al repositorio, ejecuta:
+      </p>
+
+      <pre><code>npx angular-cli-ghpages --dir=dist</code></pre>
+
+      <p>
+        Este comando crea (o actualiza) una rama llamada <strong>gh-pages</strong>
+        con los archivos de la carpeta <code>dist</code>.
+      </p>
+    </section>
+
+    <section id="configurar" class="observe-section">
+      <h3>5. Configurar GitHub Pages</h3>
+
+      <p>En el repositorio de GitHub:</p>
+
+      <ul>
+        <li>Abre <strong>Settings</strong>.</li>
+        <li>Ve al apartado <strong>Pages</strong>.</li>
+        <li>Selecciona la rama <strong>gh-pages</strong> como fuente.</li>
+      </ul>
+
+      <p>Tras unos segundos, GitHub generará la página pública.</p>
+    </section>
+
+    <section id="acceder" class="observe-section">
+      <h3>6. Acceder a la aplicación desplegada</h3>
+
+      <p>
+        La URL pública tendrá una forma similar a:
+      </p>
+
+      <p>
+        <code>https://usuario.github.io/nombre-del-repositorio/</code>
+      </p>
+
+      <p>
+        A partir de ese momento, cualquiera podrá acceder a la aplicación Angular
+        desde un navegador sin necesidad de arrancar el servidor local.
+      </p>
+    </section>
+
+    <nav class="post-pager" aria-label="Navegación entre páginas del tutorial">
+      <a routerLink="/ejemplo-app" class="pager-btn">
+        ← Anterior
+      </a>
+    </nav>
+
+  </article>
+</div>

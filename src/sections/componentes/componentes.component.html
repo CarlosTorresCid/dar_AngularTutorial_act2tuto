@@ -1,0 +1,141 @@
+<div class="step-layout">
+  <!-- Índice lateral -->
+  <aside class="step-index">
+    <h3 class="step-index-title">
+    <a routerLink="/" class="home-link">Inicio</a>
+  </h3>
+    <ul>
+      <li [class.active]="activeSection === 'intro'">
+        <a (click)="scrollTo('intro')">Introducción</a>
+      </li>
+
+      <li [class.active]="activeSection === 'estructura'">
+        <a (click)="scrollTo('estructura')">Estructura de un componente</a>
+      </li>
+
+      <li [class.active]="activeSection === 'crear'">
+        <a (click)="scrollTo('crear')">Crear un componente</a>
+      </li>
+
+      <li [class.active]="activeSection === 'logica'">
+        <a (click)="scrollTo('logica')">Lógica en TypeScript</a>
+      </li>
+
+      <li [class.active]="activeSection === 'template'">
+        <a (click)="scrollTo('template')">Template HTML</a>
+      </li>
+
+      <li [class.active]="activeSection === 'estilos'">
+        <a (click)="scrollTo('estilos')">Estilos aislados</a>
+      </li>
+
+      <li [class.active]="activeSection === 'reutilizar'">
+        <a (click)="scrollTo('reutilizar')">Reutilizar componentes</a>
+      </li>
+
+      <li [class.active]="activeSection === 'paginas'">
+        <a (click)="scrollTo('paginas')">Componentes como páginas</a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Contenido principal -->
+  <article class="step-content">
+
+    <section id="intro" class="observe-section">
+      <h2>Paso 4: Componentes y templates</h2>
+
+      <p>
+        Los componentes son la unidad básica de una aplicación Angular. Cada sección
+        de la interfaz (páginas, tarjetas, menús, formularios…) se construye a partir
+        de componentes que combinan lógica, vista y estilos.
+      </p>
+    </section>
+
+    <section id="estructura" class="observe-section">
+      <h3>1. De qué se compone un componente</h3>
+
+      <p>Un componente típico está formado por tres archivos:</p>
+
+      <ul>
+        <li><strong>TypeScript (.ts):</strong> contiene la lógica y los datos.</li>
+        <li><strong>HTML (.html):</strong> define la estructura visual.</li>
+        <li><strong>CSS (.css):</strong> aplica los estilos solo a ese componente.</li>
+      </ul>
+    </section>
+
+    <section id="crear" class="observe-section">
+      <h3>2. Crear un componente con la CLI</h3>
+
+      <p>La forma más cómoda de crear un nuevo componente es:</p>
+
+      <pre><code>ng generate component nombre-componente</code></pre>
+
+      <p>
+        Este comando crea la carpeta del componente, lo registra automáticamente
+        en el proyecto y lo deja listo para usarse en las rutas o en otras vistas.
+      </p>
+    </section>
+
+    <section id="logica" class="observe-section">
+      <h3>3. Lógica en TypeScript</h3>
+
+      <p>
+        En el archivo <code>.ts</code> se definen las propiedades y métodos que luego
+        se mostrarán o utilizarán en la plantilla. También se indica la ruta de la
+        plantilla HTML y de los estilos asociados.
+      </p>
+    </section>
+
+    <section id="template" class="observe-section">
+      <h3>4. Template HTML</h3>
+
+      <p>
+        La plantilla HTML describe lo que ve el usuario: títulos, párrafos, botones,
+        listas… En este tutorial mantenemos la sintaxis sencilla para centrarnos en
+        la estructura, pero Angular permite mostrar valores dinámicos, listas y
+        condicionales enlazados a la lógica del componente.
+      </p>
+    </section>
+
+    <section id="estilos" class="observe-section">
+      <h3>5. Estilos aislados</h3>
+
+      <p>
+        El archivo <code>.css</code> de cada componente aplica estilos solo sobre
+        su propia plantilla. Esto evita que los cambios de diseño afecten a otras
+        partes de la aplicación y facilita experimentar con el aspecto visual.
+      </p>
+    </section>
+
+    <section id="reutilizar" class="observe-section">
+      <h3>6. Reutilizar componentes</h3>
+
+      <p>
+        Cada componente tiene un <strong>selector</strong>, que se utiliza como
+        etiqueta HTML personalizada. Incluir ese selector dentro de otra plantilla
+        permite reutilizar el componente tantas veces como sea necesario.
+      </p>
+    </section>
+
+    <section id="paginas" class="observe-section">
+      <h3>7. Componentes como páginas</h3>
+
+      <p>
+        En este tutorial, cada apartado del menú (inicio, estructura, despliegue…)
+        es en realidad un componente asociado a una ruta. Esta forma de trabajar
+        hace que la aplicación sea más modular y escalable.
+      </p>
+    </section>
+
+    <nav class="post-pager" aria-label="Navegación entre páginas del tutorial">
+      <a routerLink="/estructura" class="pager-btn">
+        ← Anterior
+      </a>
+      <a routerLink="/ejemplo-app" class="pager-btn">
+        Siguiente →
+      </a>
+    </nav>
+
+  </article>
+</div>

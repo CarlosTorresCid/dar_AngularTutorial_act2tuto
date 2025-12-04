@@ -1,0 +1,111 @@
+<div class="step-layout">
+  <!-- Índice lateral -->
+  <aside class="step-index">
+    <h3 class="step-index-title">
+    <a routerLink="/" class="home-link">Inicio</a>
+  </h3>
+    <ul>
+      <li [class.active]="activeSection === 'intro'">
+        <a (click)="scrollTo('intro')">Introducción</a>
+      </li>
+
+      <li [class.active]="activeSection === 'aporta'">
+        <a (click)="scrollTo('aporta')">¿Qué aporta Angular?</a>
+      </li>
+
+      <li [class.active]="activeSection === 'caso'">
+        <a (click)="scrollTo('caso')">Caso práctico completo</a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Contenido principal -->
+  <article class="step-content">
+
+    <section id="intro" class="observe-section">
+      <h2>Paso 5: Aplicación de ejemplo (este propio tutorial)</h2>
+
+      <p>
+        He convertido este propio tutorial en mi aplicación de ejemplo. Todo lo que se ve, la cabecera, 
+        las secciones, las pestañas de navegación y el botón de volver arriba, está construido con
+        <strong>Angular</strong>.
+      </p>
+
+      <p>
+        En la Actividad 1 el sitio se desarrollaba de forma más tradicional, con
+        páginas HTML sueltas y navegación basada en enlaces entre archivos.
+        Ahora, gracias a Angular, hemos podido ir un paso más allá.
+      </p>
+    </section>
+
+    <section id="aporta" class="observe-section">
+      <h3>1. ¿Qué aporta Angular frente a la Actividad 1?</h3>
+
+      <ul>
+        <li>
+          <strong>Navegación tipo SPA:</strong>
+          todo el tutorial funciona como una <em>Single Page Application</em>.
+          Cambio de sección usando rutas de Angular
+          (<code>routerLink</code>, <code>router-outlet</code>) sin recargar
+          la página completa.
+        </li>
+        <li>
+          <strong>Componentes reutilizables:</strong>
+          cada apartado (inicio, preparación del entorno, instalación, estructura…)
+          es un componente independiente con su propia plantilla y estilos,
+          pero todos comparten el mismo layout general y la misma cabecera.
+        </li>
+        <li>
+          <strong>Lógica en la vista:</strong>
+          elementos como las pestañas solo se muestran cuando no estoy en la home
+          (por ejemplo con <code>*ngIf="!isHome"</code>), algo que en la Actividad 1
+          habría requerido duplicar código o JavaScript adicional.
+        </li>
+        <li>
+          <strong>Estados y comportamiento dinámico:</strong>
+          el botón de “volver arriba” aparece y desaparece según la posición de
+          scroll usando una propiedad del componente
+          (<code>showScrollTop</code>), sin tener que manipular el DOM a mano.
+        </li>
+        <li>
+          <strong>Estilos organizados por secciones:</strong>
+          cada componente tiene su hoja de estilos propia, lo que facilita
+          mantener un diseño coherente sin mezclar CSS de distintas páginas.
+        </li>
+        <li>
+          <strong>Construcción y despliegue automáticos:</strong>
+          con la CLI puedo compilar y publicar el tutorial completo con
+          <code>ng deploy</code>, generando la versión optimizada que se sirve
+          desde GitHub Pages.
+        </li>
+      </ul>
+    </section>
+
+    <section id="caso" class="observe-section">
+      <h3>2. El tutorial como caso práctico completo</h3>
+
+      <p>
+        De este modo, el propio proyecto sirve como ejemplo real de uso del
+        framework: empieza como un esqueleto generado con la CLI, se organiza en
+        componentes y rutas, incorpora lógica en TypeScript y termina desplegado
+        como aplicación estática en producción.
+      </p>
+
+      <p>
+        El resultado es una aplicación más modular y mantenible que la de la
+        Actividad 1, y demuestra en la práctica cómo Angular ayuda a estructurar
+        y escalar una web que, en apariencia, “solo” muestra contenido estático.
+      </p>
+    </section>
+
+    <nav class="post-pager" aria-label="Navegación entre páginas del tutorial">
+      <a routerLink="/componentes" class="pager-btn">
+        ← Anterior
+      </a>
+      <a routerLink="/despliegue" class="pager-btn">
+        Siguiente →
+      </a>
+    </nav>
+
+  </article>
+</div>

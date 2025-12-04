@@ -1,0 +1,160 @@
+<div class="step-layout">
+  <!-- Índice lateral -->
+  <aside class="step-index">
+    <h3 class="step-index-title">
+    <a routerLink="/" class="home-link">Inicio</a>
+  </h3>
+    <ul>
+      <li [class.active]="activeSection === 'intro'">
+        <a (click)="scrollTo('intro')">Introducción</a>
+      </li>
+
+      <li [class.active]="activeSection === 'requisitos'">
+        <a (click)="scrollTo('requisitos')">Requisitos previos</a>
+      </li>
+
+      <li [class.active]="activeSection === 'node-npm'">
+        <a (click)="scrollTo('node-npm')">Instalación de Node.js y npm</a>
+      </li>
+
+      <li [class.active]="activeSection === 'cli'">
+        <a (click)="scrollTo('cli')">Angular CLI</a>
+      </li>
+
+      <li [class.active]="activeSection === 'versiones'">
+        <a (click)="scrollTo('versiones')">Versiones recomendadas</a>
+      </li>
+
+      <li [class.active]="activeSection === 'entorno'">
+        <a (click)="scrollTo('entorno')">Variables de entorno</a>
+      </li>
+
+      <li [class.active]="activeSection === 'bd'">
+        <a (click)="scrollTo('bd')">¿Necesita base de datos?</a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Contenido principal -->
+  <article class="step-content">
+
+    <section id="intro" class="observe-section">
+      <h2>Paso 1: Preparación del entorno</h2>
+
+      <p>
+        Antes de desarrollar una aplicación con Angular es necesario preparar un entorno
+        de trabajo cómodo y estable. En esta sección se explica qué necesitas instalar
+        y cómo comprobar que todo funciona correctamente.
+      </p>
+    </section>
+
+    <section id="requisitos" class="observe-section">
+      <h3>1. Requisitos previos</h3>
+
+      <ul>
+        <li>Sistema operativo Windows, macOS o Linux.</li>
+        <li>Conexión a internet para descargar paquetes y dependencias.</li>
+        <li>Editor de código recomendado: <strong>Visual Studio Code</strong>.</li>
+        <li>Conocimientos básicos de HTML, CSS y JavaScript.</li>
+      </ul>
+    </section>
+
+    <section id="node-npm" class="observe-section">
+      <h3>2. Instalación de Node.js y npm</h3>
+
+      <p>
+        Angular se apoya en <strong>Node.js</strong> para ejecutar tareas de desarrollo
+        y en <strong>npm</strong> como gestor de paquetes. Ambos se instalan desde la
+        página oficial:
+      </p>
+
+      <p>
+        Descarga:
+        <a href="https://nodejs.org/en/download" target="_blank" rel="noopener">
+          <code>https://nodejs.org/en/download</code>
+        </a>
+      </p>
+
+      <p>
+        Durante el asistente es importante marcar la opción
+        <strong>“Add to PATH”</strong> para poder usar los comandos desde cualquier
+        terminal.
+      </p>
+
+      <h4>Comprobar la instalación</h4>
+
+      <p>Abre una terminal y ejecuta:</p>
+
+      <pre><code>node -v
+npm -v</code></pre>
+
+      <p>
+        Si ambos comandos muestran un número de versión, Node.js y npm están listos para usar.
+      </p>
+    </section>
+
+    <section id="cli" class="observe-section">
+      <h3>3. Instalación de Angular CLI</h3>
+
+      <p>
+        La <strong>Angular CLI</strong> (Command Line Interface) es la herramienta oficial
+        para crear proyectos, generar componentes y realizar compilaciones.
+        Se instala de forma global con:
+      </p>
+
+      <pre><code>npm install -g @angular/cli</code></pre>
+
+      <p>Para verificar que todo ha ido bien:</p>
+
+      <pre><code>ng version</code></pre>
+    </section>
+
+    <section id="versiones" class="observe-section">
+      <h3>4. Versiones recomendadas</h3>
+
+      <ul>
+        <li>Node.js: versión <strong>18.x</strong> o superior.</li>
+        <li>npm: versión <strong>9.x</strong> o superior.</li>
+        <li>Angular CLI: última versión estable disponible.</li>
+      </ul>
+    </section>
+
+    <section id="entorno" class="observe-section">
+      <h3>5. Variables de entorno y ruta de trabajo</h3>
+
+      <p>
+        En la mayoría de casos no es necesario configurar variables de entorno manualmente.
+        El instalador añade Node.js y Angular CLI al <strong>PATH</strong> del sistema.
+      </p>
+
+      <ul>
+        <li><code>node</code> y <code>npm</code> deben funcionar desde cualquier carpeta.</li>
+        <li>El comando <code>ng</code> debe estar disponible en la terminal.</li>
+        <li>Trabajaremos siempre dentro de una carpeta específica para el proyecto.</li>
+      </ul>
+    </section>
+
+    <section id="bd" class="observe-section">
+      <h3>6. ¿Necesita base de datos?</h3>
+
+      <p>
+        Angular es un framework de <strong>frontend</strong>: todo el código se ejecuta
+        en el navegador. No requiere base de datos propia; cuando sea necesario persistir
+        datos se hará a través de una API o backend externo (Node.js, Java, Python, etc.).
+      </p>
+
+      <p>
+        En la siguiente sección partiremos de este entorno ya configurado para
+        <strong>crear el proyecto Angular</strong> que se utilizará en todo el tutorial.
+      </p>
+    </section>
+
+    <nav class="post-pager" aria-label="Navegación entre páginas del tutorial">
+      <span></span>
+      <a routerLink="/instalacion" class="pager-btn">
+        Siguiente →
+      </a>
+    </nav>
+
+  </article>
+</div>
